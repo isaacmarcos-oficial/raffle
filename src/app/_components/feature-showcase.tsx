@@ -9,9 +9,9 @@ import { useRouter } from "next/navigation";
 
 export function FeatureShowcase() {
   const [activeFilter, setActiveFilter] = useState<FeatureFilterId>("todos");
-  const visibleFeatures = quickTools.filter(
-    (feature) => activeFilter === "todos" || feature.group === activeFilter,
-  );
+  const visibleFeatures = quickTools.
+    filter((feature) => activeFilter === "todos" || feature.group === activeFilter)
+    .sort((a, b) => Number(a.planned ?? false) - Number(b.planned ?? false));;
 
   const router = useRouter()
 
@@ -98,42 +98,46 @@ export function FeatureShowcase() {
           aria-label="Lista de funcionalidades planejadas"
           aria-live="polite"
           aria-relevant="additions removals"
-          className="grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3"
         >
           {visibleFeatures.map((feature, i) => {
-
             return (
               <li key={feature.slug}>
                 <Card
-                  onClick={() => router.push(`/ferramentas/${feature.slug}`)}
+                  onClick={() => {
+                    if (!feature.planned) {
+                      router.push(`/ferramentas/${feature.slug}`);
+                    }
+                  }}
                   aria-describedby={`feature-description-${feature.slug}`}
                   aria-labelledby={`feature-title-${feature.slug}`}
-                  className="h-full min-h-44 rounded-2xl border border-[#e8ece5] bg-white py-4 shadow-sm ring-0 transition duration-200 hover:-translate-y-0.5 hover:border-[#d4dfce] hover:shadow-lg cursor-pointer"
+                  className={` relative overflow-visible h-full min-h-44 rounded-2xl border border-[#e8ece5] bg-white py-4 shadow-sm ring-0 transition duration-200 hover:-translate-y-0.5 hover:border-[#d4dfce] hover:shadow-lg  ${!feature.planned ? "bg-green-soft/50 cursor-pointer" : ""}`}
                 >
-                  <CardHeader className="gap-3 px-4">
+                  <Badge variant="outline" className={`${!feature.planned ? "bg-green " : "bg-muted"} absolute -top-2 right-5`}>
+                    {!feature.planned ? "Disponível" : "Planejado"}
+                  </Badge>
+                  <CardHeader className="gap-3 px-4 ">
                     <div className="flex items-center justify-between gap-3">
-                      <span
-                        aria-label={`Funcionalidade ${i + 1}`}
-                        className="grid size-9 place-items-center rounded-xl bg-[#eaf2e2] font-heading text-xs font-bold text-[#44653a]"
-                      >
-                        {i + 1}
-                      </span>
-                      <Badge
-                        className="border-0 bg-[#f4f6f2] text-[#647461]"
-                        variant="secondary"
-                      >
-                        Planejado
-                      </Badge>
+                      <div className="flex items-center gap-2">
+                        <span
+                          aria-label={`Funcionalidade ${i + 1}`}
+                          className="grid size-9 place-items-center rounded-xl bg-[#eaf2e2] font-heading text-xs font-bold text-[#44653a]"
+                        >
+                          {i + 1}
+                        </span>
+                        <div className="">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#869183]">
+                            {feature.category}
+                          </span>
+                          <CardTitle
+                            className="text-base font-bold leading-snug tracking-[-0.035em] text-forest"
+                            id={`feature-title-${feature.slug}`}
+                          >
+                            {feature.title}
+                          </CardTitle>
+                        </div>
+                      </div>
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#869183]">
-                      {feature.category}
-                    </span>
-                    <CardTitle
-                      className="text-base font-bold leading-snug tracking-[-0.035em] text-forest"
-                      id={`feature-title-${feature.slug}`}
-                    >
-                      {feature.title}
-                    </CardTitle>
                   </CardHeader>
                   <CardContent className="px-4 text-sm leading-6 text-[#758078]">
                     <p id={`feature-description-${feature.slug}`}>

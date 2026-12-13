@@ -12,7 +12,6 @@ export type QuickToolSlug =
   | "roleta"
   | "coin"
   | "cara-ou-coroa"
-  | "lista-pre-definida"
   | "facebook"
   | "instagram"
   | "rifas"
@@ -29,6 +28,7 @@ export type QuickTool = {
   title: string;
   description: string;
   instructions: string;
+  planned?: boolean
 };
 
 export type Campaign = {
@@ -95,15 +95,8 @@ export const quickTools: QuickTool[] = [
     instructions: "Pense na sua pergunta, lance a moeda e deixe o acaso decidir entre cara e coroa.",
   },
   {
-    slug: "lista-pre-definida",
-    group: "rapidos",
-    category: "SORTEIOS RÁPIDOS",
-    title: "Lista pré-definida",
-    description: "Sorteie entre participantes de uma lista salva no painel.",
-    instructions: ""
-  },
-  {
     slug: "facebook",
+    planned: true,
     group: "social",
     category: "REDES SOCIAIS",
     title: "Sorteio no Facebook",
@@ -112,6 +105,7 @@ export const quickTools: QuickTool[] = [
   },
   {
     slug: "instagram",
+    planned: true,
     group: "social",
     category: "REDES SOCIAIS",
     title: "Sorteio no Instagram",
@@ -120,6 +114,7 @@ export const quickTools: QuickTool[] = [
   },
   {
     slug: "rifas",
+    planned: true,
     group: "campanhas",
     category: "RIFAS E LOTERIAS",
     title: "Rifas online",
@@ -144,6 +139,7 @@ export const quickTools: QuickTool[] = [
   },
   {
     slug: "bingo",
+    planned: true,
     group: "grupo",
     category: "GRUPOS E BINGO",
     title: "Bingo virtual ao vivo",

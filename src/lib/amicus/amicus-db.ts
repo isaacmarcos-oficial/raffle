@@ -11,9 +11,9 @@ export function getDatabasePool(): Pool {
     return globalForPostgres.postgresPool
   }
 
-  const connectionString = process.env.DATABASE_URL
+  const connectionString = process.env.AMICUS_DATABASE_URL
   if (!connectionString) {
-    throw new Error("DATABASE_URL is required to connect to PostgreSQL.")
+    throw new Error("AMICUS_DATABASE_URL is required to connect to PostgreSQL.")
   }
 
   const pool = new Pool({

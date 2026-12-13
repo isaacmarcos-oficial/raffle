@@ -9,6 +9,10 @@ type NavigationLink = {
   href: string;
 };
 
+type SiteHeaderProps = {
+  context?: "site" | "participant";
+};
+
 const navigationLinks: NavigationLink[] = [
   { label: "Início", href: "#inicio" },
   { label: "Ferramentas", href: "#ferramentas" },
@@ -17,7 +21,7 @@ const navigationLinks: NavigationLink[] = [
   { label: "Como funciona", href: "#como-funciona" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ context = "site" }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
   const closeMenu = () => setIsMenuOpen(false);
@@ -42,7 +46,7 @@ export function SiteHeader() {
         <div className="hidden shrink-0 items-center gap-5 lg:flex">
           <a
             className="text-sm font-semibold text-forest/80 transition-colors hover:text-forest focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
-            href="/auth"
+            href="/entrar"
           >
             Entrar
           </a>
@@ -93,20 +97,28 @@ export function SiteHeader() {
               </a>
             ))}
             <div className="mt-3 flex flex-col gap-3 border-t border-forest/10 pt-4">
-              <a
-                className="rounded-lg px-3 py-2 text-base font-semibold text-forest/80 transition-colors hover:bg-forest/5 hover:text-forest focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest"
-                href="/auth"
-                onClick={closeMenu}
-              >
-                Entrar
-              </a>
-              <Button
-                className="h-11 w-full rounded-full bg-forest px-5 font-semibold text-[#f8f8f2] shadow-sm transition-colors hover:bg-forest/90"
-                onClick={closeMenu}
-                render={<a href="/dashboard/create" />}
-              >
-                Criar campanha
-              </Button>
+              {context === "participant" ? (
+                <a className="inline-flex h-11 items-center justify-center rounded-full bg-forest px-5 text-sm font-semibold text-[#f8f8f2] shadow-sm transition-colors hover:bg-forest/90" href="/#campanhas">
+                  Explorar campanhas
+                </a>
+              ) : (
+                <>
+                  <a
+                    className="rounded-lg px-3 py-2 text-base font-semibold text-forest/80 transition-colors hover:bg-forest/5 hover:text-forest focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest"
+                    href="/entrar"
+                    onClick={closeMenu}
+                  >
+                    Entrar
+                  </a>
+                  <Button
+                    className="h-11 w-full rounded-full bg-forest px-5 font-semibold text-[#f8f8f2] shadow-sm transition-colors hover:bg-forest/90"
+                    onClick={closeMenu}
+                    render={<a href="/dashboard/create" />}
+                  >
+                    Criar campanha
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         </nav>

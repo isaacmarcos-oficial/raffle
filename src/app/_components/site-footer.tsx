@@ -12,6 +12,10 @@ type FooterLinkGroup = {
   links: FooterLink[];
 };
 
+type SiteFooterProps = {
+  context?: "site" | "participant";
+};
+
 const footerLinkGroups: FooterLinkGroup[] = [
   {
     heading: "EXPLORAR",
@@ -37,8 +41,11 @@ const footerLinkGroups: FooterLinkGroup[] = [
   },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ context = "site" }: SiteFooterProps) {
   const [year, setYear] = useState<string | null>(null);
+  const visibleLinkGroups = context === "participant"
+    ? footerLinkGroups.filter((group) => group.heading !== "PARA ORGANIZADORES")
+    : footerLinkGroups;
 
   useEffect(() => {
     setYear(new Date().getFullYear().toString());
@@ -59,7 +66,7 @@ export function SiteFooter() {
             aria-label="Links do rodapé"
             className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6"
           >
-            {footerLinkGroups.map((group) => (
+            {visibleLinkGroups.map((group) => (
               <div key={group.heading}>
                 <h2 className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-green">
                   {group.heading}

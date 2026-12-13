@@ -69,7 +69,7 @@ export function DrawToolLayout({
           <div onClick={() => router.push("/#inicio")}>
             <Brand />
           </div>
-          <Button onClick={() => router.push("/#ferramentas")} className="rounded-full px-3 py-2 text-sm font-semibold text-forest transition hover:bg-green-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <Button onClick={() => router.push("/#ferramentas")} className="">
             ← <span className="hidden sm:inline">Voltar para</span> ferramentas
           </Button>
         </div>
@@ -106,7 +106,7 @@ export function DrawToolLayout({
           </Card>
         </section>
 
-        <section className="grid grid-cols-2 gap-4 lg:pt-2 print:hidden">
+        <section className="grid sm:grid-cols-2 gap-4 lg:pt-2 print:hidden">
           <Card className="rounded-3xl border-0 bg-forest py-0 text-white shadow-none ring-0">
             <CardHeader className="px-5 pt-6 sm:px-6">
               <CardTitle className="text-lg font-bold text-white">Privacidade em primeiro lugar</CardTitle>
